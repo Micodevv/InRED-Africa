@@ -222,6 +222,16 @@ export const copy = {
       "www.inredafrica.org",
     ],
     form: ["Nom", "Adresse e-mail", "Message", "Envoyer le message"],
+    contactForm: {
+      sending: "Envoi en cours…",
+      success: "Votre message a bien été envoyé.",
+      successDetails: "Merci, l’équipe d’InRED Africa vous répondra dès que possible.",
+      error: "Une erreur est survenue. Veuillez réessayer ou écrire à contact@inredafrica.org.",
+      invalid:
+        "Veuillez vérifier les champs : l’e-mail doit être valide et le message contenir au moins 10 caractères.",
+      tooManyLinks: "Veuillez limiter votre message à deux liens maximum.",
+      tooManyAttempts: "Trop de tentatives. Veuillez attendre 30 secondes avant de réessayer.",
+    },
     footerTag: "Inclusion, Résilience & Empowerment pour le Développement en Afrique",
     rights: "Tous droits réservés.",
   },
@@ -398,6 +408,16 @@ export const copy = {
       "www.inredafrica.org",
     ],
     form: ["Name", "Email address", "Message", "Send message"],
+    contactForm: {
+      sending: "Sending…",
+      success: "Your message has been sent.",
+      successDetails: "Thank you. The InRED Africa team will get back to you as soon as possible.",
+      error: "Something went wrong. Please try again or email contact@inredafrica.org.",
+      invalid:
+        "Please check the fields: enter a valid email address and a message of at least 10 characters.",
+      tooManyLinks: "Please limit your message to no more than two links.",
+      tooManyAttempts: "Too many attempts. Please wait 30 seconds before trying again.",
+    },
     footerTag: "Inclusion, Resilience & Empowerment for Development in Africa",
     rights: "All rights reserved.",
   },
