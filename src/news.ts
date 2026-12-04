@@ -7,6 +7,7 @@ export type NewsContentBlock =
 
 export type NewsArticle = {
   id: string;
+  featured?: boolean;
   category?: string;
   title: string;
   summary: string;
@@ -27,6 +28,7 @@ export const newsArticles: Record<Lang, NewsArticle[]> = {
   fr: [
     {
       id: "cigarette-packaging-africa-report-2026",
+      featured: true,
       category: "Santé publique en Afrique",
       title:
         "Conditionnement des cigarettes en Afrique : un nouveau rapport met en lumière les progrès et les défis de la lutte antitabac",
@@ -96,6 +98,7 @@ export const newsArticles: Record<Lang, NewsArticle[]> = {
     },
     {
       id: "cigarette-packaging-africa-press-review-2026",
+      featured: true,
       category: "Revue de presse",
       title:
         "Revue de presse | Un nouveau rapport africain appelle à renforcer les avertissements sanitaires sur les cigarettes",
@@ -226,6 +229,7 @@ export const newsArticles: Record<Lang, NewsArticle[]> = {
   en: [
     {
       id: "cigarette-packaging-africa-report-2026",
+      featured: true,
       category: "Public Health in Africa",
       title:
         "Cigarette Packaging in Africa: New Report Highlights Progress and Challenges in Strengthening Tobacco Control",
@@ -295,6 +299,7 @@ export const newsArticles: Record<Lang, NewsArticle[]> = {
     },
     {
       id: "cigarette-packaging-africa-press-review-2026",
+      featured: true,
       category: "Press coverage",
       title: "Press coverage | New African report calls for stronger cigarette health warnings",
       summary:

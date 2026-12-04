@@ -16,8 +16,13 @@ export default function FeaturedNews({
   featuredOnly?: boolean;
 }) {
   const [featured, ...others] = articles;
+  const featuredArticles = featuredOnly
+    ? articles.filter((article) => article.featured)
+    : featured
+      ? [featured]
+      : [];
 
-  if (!featured) return null;
+  if (featuredArticles.length === 0) return null;
 
   return (
     <section className="container section featured-news" aria-labelledby="featured-news-title">
@@ -29,7 +34,11 @@ export default function FeaturedNews({
           </a>
         )}
       </div>
-      <NewsCard article={featured} t={t} featured />
+      <div className="featured-news-list">
+        {featuredArticles.map((article) => (
+          <NewsCard article={article} t={t} featured key={article.id} />
+        ))}
+      </div>
       {!featuredOnly && others.length > 0 && (
         <div className="news-card-grid">
           {others.map((article) => (

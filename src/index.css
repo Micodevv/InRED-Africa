@@ -935,6 +935,10 @@
 .featured-news {
   margin-top: clamp(2rem, 3vw, 3rem);
 }
+.featured-news-list {
+  display: grid;
+  gap: clamp(32px, 5vw, 56px);
+}
 .featured-news-heading {
   display: flex;
   align-items: center;
@@ -1037,7 +1041,8 @@
   gap: clamp(24px, 3vw, 56px);
 }
 .news-card-featured .news-card-image img {
-  aspect-ratio: 4 / 5;
+  height: auto;
+  aspect-ratio: auto;
   object-fit: contain;
 }
 .news-card-featured .news-card-content {
