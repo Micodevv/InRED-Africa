@@ -1,7 +1,13 @@
 import { photos, type Lang } from "./content";
 
+export type NewsContentBlock =
+  | string
+  | { type: "heading"; text: string }
+  | { type: "list"; items: string[] };
+
 export type NewsArticle = {
   id: string;
+  category?: string;
   title: string;
   summary: string;
   image: string;
@@ -9,17 +15,126 @@ export type NewsArticle = {
   date: string;
   dateTime: string;
   readTime: string;
-  content: string[];
+  content: NewsContentBlock[];
   /** Lié à un événement ou pièce jointe (ex. lien d'inscription externe). */
   link?: { url: string; label: string };
   /** Fichier PDF téléchargeable de l'article, s'il existe. */
   pdf?: string;
+  downloadLabel?: string;
 };
 
 export const newsArticles: Record<Lang, NewsArticle[]> = {
   fr: [
     {
+      id: "cigarette-packaging-africa-report-2026",
+      category: "Santé publique en Afrique",
+      title:
+        "Conditionnement des cigarettes en Afrique : un nouveau rapport met en lumière les progrès et les défis de la lutte antitabac",
+      summary:
+        "InRED Africa a contribué à une initiative panafricaine majeure pour renforcer les politiques de conditionnement des produits du tabac. Découvrez le Rapport sur le conditionnement des cigarettes en Afrique - 2026 : Suivi des progrès en matière d’avertissements sanitaires et de conditionnement neutre dans la région africaine de l’OMS, une première édition qui analyse les progrès réalisés et les défis persistants dans 46 pays de la Région africaine de l’OMS.",
+      image: "/cigarette-packaging-africa-report-2026-cover.jpeg",
+      imageAlt: "Couverture du Rapport sur le conditionnement des cigarettes en Afrique - 2026",
+      date: "4 décembre 2026",
+      dateTime: "2026-12-04",
+      readTime: "7 min de lecture",
+      downloadLabel: "Télécharger le rapport",
+      pdf: "/cigarette-packaging-africa-report-2026.pdf",
+      link: {
+        url: "news?article=cigarette-packaging-africa-press-review-2026",
+        label: "Revue de presse",
+      },
+      content: [
+        "InRED Africa a contribué à une initiative panafricaine visant à renforcer les politiques de santé publique et à accélérer l’adoption de mesures efficaces de conditionnement des produits du tabac.",
+        "Le conditionnement des produits du tabac constitue bien plus qu’un simple support commercial. Il représente également un important vecteur de communication et de promotion pour l’industrie du tabac. Face à cet enjeu de santé publique, le Rapport sur le conditionnement des cigarettes en Afrique - 2026 : Suivi des progrès en matière d’avertissements sanitaires et de conditionnement neutre dans la région africaine de l’OMS dresse un état des lieux des réglementations relatives aux avertissements sanitaires et aux emballages neutres dans 46 pays de la Région africaine de l’Organisation mondiale de la Santé (OMS).",
+        "Cette première édition constitue un outil de référence pour les décideurs publics, les organisations de la société civile, les chercheurs et les acteurs de la lutte antitabac. Elle vise à rendre les progrès des pays plus visibles, à identifier les insuffisances réglementaires et à encourager une accélération des réformes en matière de lutte contre le tabagisme.",
+        { type: "heading", text: "Des progrès encourageants, mais des disparités importantes" },
+        "S’appuyant sur les données du Cigarette Package Health Warnings: International Status Report 2025 de la Société canadienne du cancer (Canadian Cancer Society), le rapport établit un classement régional des pays selon la superficie moyenne des avertissements sanitaires figurant sur les faces avant et arrière des paquets de cigarettes.",
+        "Les résultats révèlent des avancées significatives dans certains pays, mais également d’importantes disparités à l’échelle régionale.",
+        "La Gambie et l’Île Maurice occupent les premières places du classement, avec des avertissements sanitaires couvrant en moyenne 90 % des principales surfaces d’affichage des paquets. Le Tchad suit avec 80 %, tandis que l’Éthiopie atteint 78 %.",
+        "Au total, dix pays disposent d’avertissements sanitaires couvrant au moins 65 % des principales surfaces d’affichage. À l’autre extrémité, douze pays présentent une couverture comprise entre 5 % et 30 %, tandis que seize pays étaient recensés dans la base de données 2025 comme ne disposant pas d’exigences effectives en matière d’avertissements sanitaires.",
+        "Le rapport souligne également que seize pays avaient introduit des avertissements sanitaires illustrés en 2025.",
+        "En matière de conditionnement neutre, l’Île Maurice a été le pays pionnier de la Région africaine de l’OMS. La Côte d’Ivoire a également franchi cette étape en août 2026, tandis que d’autres pays, notamment le Gabon, le Burkina Faso, les Seychelles et le Togo, connaissent différentes phases d’évolution réglementaire ou d’avancement de cette mesure.",
+        "Ces expériences démontrent que des politiques ambitieuses de conditionnement des produits du tabac sont réalisables dans les contextes africains.",
+        {
+          type: "heading",
+          text: "Le conditionnement neutre et les avertissements sanitaires : des instruments essentiels de santé publique",
+        },
+        "Le conditionnement des cigarettes constitue un élément stratégique de la lutte antitabac. Les avertissements sanitaires illustrés permettent de communiquer de manière visible et accessible sur les conséquences sanitaires du tabagisme. Les emballages neutres, quant à eux, limitent l’utilisation des emballages comme supports publicitaires et réduisent l’attrait promotionnel des produits du tabac.",
+        "Ces mesures s’inscrivent dans les recommandations de la Convention-cadre de l’OMS pour la lutte antitabac (CCLAT), notamment ses articles 11 et 13, relatifs respectivement au conditionnement et à l’étiquetage des produits du tabac, ainsi qu’à l’interdiction de la publicité en faveur du tabac, de la promotion et du parrainage.",
+        "Le rapport rappelle que l’adoption de textes réglementaires ne suffit pas. Leur mise en œuvre effective, le contrôle de leur application et leur actualisation régulière sont indispensables pour garantir les bénéfices attendus en matière de santé publique.",
+        { type: "heading", text: "Des obstacles persistants à surmonter" },
+        "Malgré les progrès enregistrés, plusieurs défis continuent de freiner le renforcement des politiques de conditionnement en Afrique.",
+        "Le rapport identifie notamment les retards dans l’application des réglementations après leur adoption, les interférences de l’industrie du tabac dans les processus décisionnels, les capacités institutionnelles et techniques limitées ainsi que l’insuffisance des mécanismes de suivi et de redevabilité.",
+        "Le cas du Bénin illustre notamment le décalage qui peut exister entre les engagements réglementaires et leur mise en œuvre effective. Malgré l’adoption, en 2021, de dispositions prévoyant des avertissements sanitaires illustrés couvrant 90 % des surfaces des paquets, des retards de mise en application persistent.",
+        "Le rapport insiste ainsi sur la nécessité de protéger les politiques publiques contre les interférences de l’industrie du tabac, conformément à l’article 5.3 de la CCLAT.",
+        {
+          type: "heading",
+          text: "Une contribution collective à la production et à la diffusion des connaissances en Afrique",
+        },
+        "La réalisation de ce rapport repose sur une collaboration entre plusieurs institutions engagées dans la recherche, la promotion de la santé publique et le plaidoyer pour des politiques efficaces de lutte antitabac.",
+        {
+          type: "list",
+          items: [
+            "Corporate Accountability and Public Participation Africa (CAPPA)",
+            "Inclusion, Resilience & Empowerment for Development in Africa (InRED Africa)",
+            "Canadian Cancer Society (Société canadienne du cancer)",
+            "South African Medical Research Council (SAMRC)",
+            "Africa Centre for Tobacco Industry Monitoring and Policy Research, University of Pretoria (ATIM-UP)",
+          ],
+        },
+        "Le South African Medical Research Council a assuré le leadership scientifique et la coordination générale de cette initiative.",
+        "Dans le cadre de cette collaboration, InRED Africa a notamment contribué à la traduction française du rapport, favorisant ainsi l’accessibilité de ses résultats et recommandations auprès des décideurs, organisations de la société civile, professionnels de santé et autres parties prenantes francophones du continent.",
+        "Cette contribution s’inscrit dans la mission de l’organisation : promouvoir un développement inclusif, renforcer les capacités des communautés et soutenir la transformation des connaissances et des données probantes en actions concrètes, en dialogue politique et en plaidoyer stratégique.",
+        { type: "heading", text: "Un outil de référence pour accélérer l’action publique" },
+        "Au-delà de son classement régional, le Rapport sur le conditionnement des cigarettes en Afrique - 2026 entend devenir un véritable instrument de suivi, de comparaison et de redevabilité.",
+        "Ses recommandations invitent les gouvernements africains à renforcer la couverture des avertissements sanitaires illustrés, à privilégier une couverture d’au moins 65 % des principales surfaces d’affichage, à renouveler régulièrement les visuels sanitaires, à progresser vers l’adoption des emballages neutres et à renforcer les mécanismes de contrôle et d’application des réglementations.",
+        "Le rapport encourage également les organisations de la société civile, les chercheurs et les médias à utiliser ses résultats dans le cadre du dialogue politique, des échanges parlementaires, des campagnes de sensibilisation et des actions de plaidoyer.",
+        "À travers ses prochaines éditions, cette publication entend suivre l’évolution des politiques nationales, valoriser les avancées et attirer l’attention sur les retards persistants.",
+        "Pour InRED Africa, cette initiative illustre l’importance de la collaboration panafricaine, du partage des connaissances et de la mobilisation collective pour faire progresser les politiques publiques fondées sur les données probantes.",
+        "La protection de la santé des populations africaines exige des engagements politiques traduits en actions concrètes, des réglementations effectivement appliquées et une mobilisation durable de toutes les parties prenantes.",
+      ],
+    },
+    {
+      id: "cigarette-packaging-africa-press-review-2026",
+      category: "Revue de presse",
+      title:
+        "Revue de presse | Un nouveau rapport africain appelle à renforcer les avertissements sanitaires sur les cigarettes",
+      summary:
+        "Le communiqué de presse du Rapport 2026 révèle de fortes disparités dans 46 pays : en 2025, 28 pays avaient des avertissements couvrant au plus 30 % des paquets et 16 n’avaient aucune exigence effective recensée. Il appelle les gouvernements à renforcer les avertissements illustrés et à progresser vers l’emballage neutre.",
+      image: "/cigarette-packaging-press-2026.jpeg",
+      imageAlt:
+        "Illustration d’un paquet de cigarettes présenté dans le cadre d’un article sur les avertissements sanitaires et l’emballage neutre",
+      date: "4 décembre 2026",
+      dateTime: "2026-12-04",
+      readTime: "3 min de lecture",
+      downloadLabel: "Télécharger le communiqué de presse",
+      pdf: "/communique-presse-conditionnement-cigarettes-2026-fr.pdf",
+      content: [
+        "Le communiqué de presse accompagnant la publication du Rapport sur le conditionnement des cigarettes en Afrique - 2026 met en lumière d’importantes lacunes dans les politiques d’avertissement sanitaire et appelle à une action urgente des gouvernements.",
+        {
+          type: "heading",
+          text: "Les principaux constats de l’évaluation de 2025",
+        },
+        {
+          type: "list",
+          items: [
+            "La Gambie et l’Île Maurice arrivent en tête avec des avertissements couvrant en moyenne 90 % des faces avant et arrière des paquets, suivies du Tchad (80 %) et de l’Éthiopie (78 %).",
+            "Seuls 10 des 46 pays évalués disposent d’avertissements couvrant au moins 65 % des paquets.",
+            "Douze pays présentent une couverture comprise entre 5 % et 30 %, tandis que 16 pays n’avaient aucune exigence effective recensée.",
+            "Seuls 16 pays avaient mis en œuvre des avertissements sanitaires illustrés. L’Île Maurice était le seul pays recensé comme ayant adopté l’emballage neutre.",
+          ],
+        },
+        {
+          type: "heading",
+          text: "Un appel à accélérer les politiques de prévention",
+        },
+        "Le rapport invite les pays à dépasser les exigences minimales de la Convention-cadre de l’OMS pour la lutte antitabac et à viser une couverture régionale d’au moins 65 %. Il recommande également d’introduire et de renouveler régulièrement les avertissements illustrés, de progresser vers l’emballage neutre et de renforcer le suivi et l’application des politiques.",
+        "Le communiqué souligne enfin que les interférences de l’industrie du tabac, les retards de mise en œuvre et le manque de capacités de contrôle demeurent des obstacles importants à la protection de la santé publique.",
+      ],
+    },
+    {
       id: "webinaire-conditionnement-cigarettes",
+      category: "Webinaire",
       title:
         "Webinaire | Lancement de la première édition du rapport sur le conditionnement des cigarettes en Afrique",
       summary:
@@ -110,9 +225,115 @@ export const newsArticles: Record<Lang, NewsArticle[]> = {
   ],
   en: [
     {
-      id: "webinaire-conditionnement-cigarettes",
+      id: "cigarette-packaging-africa-report-2026",
+      category: "Public Health in Africa",
       title:
-        "Webinar | Launch of the first edition of the report on cigarette packaging in Africa",
+        "Cigarette Packaging in Africa: New Report Highlights Progress and Challenges in Strengthening Tobacco Control",
+      summary:
+        "InRED Africa has contributed to a major pan-African initiative to strengthen tobacco packaging policies. Discover the Cigarette Packaging in Africa Report 2026: Tracking Progress on Health Warnings and Plain Packaging across the WHO African Region, a first edition examining progress and persistent challenges across 46 countries of the WHO African Region.",
+      image: "/cigarette-packaging-africa-report-2026-cover.jpeg",
+      imageAlt: "Cover of the Cigarette Packaging in Africa Report 2026",
+      date: "December 4, 2026",
+      dateTime: "2026-12-04",
+      readTime: "7 min read",
+      downloadLabel: "Download the report",
+      pdf: "/cigarette-packaging-africa-report-2026.pdf",
+      link: {
+        url: "news?article=cigarette-packaging-africa-press-review-2026",
+        label: "Press coverage",
+      },
+      content: [
+        "InRED Africa has contributed to a pan-African initiative aimed at strengthening public health policies and accelerating the adoption of effective tobacco packaging regulations.",
+        "Tobacco packaging is more than just a commercial product container. It is also a powerful communication and promotional tool for the tobacco industry. Against this public health concern, the Cigarette Packaging in Africa Report 2026: Tracking Progress on Health Warnings and Plain Packaging across the WHO African Region provides a comprehensive assessment of cigarette health warning requirements and plain packaging policies across 46 countries of the World Health Organization (WHO) African Region.",
+        "This first edition serves as an important resource for policymakers, civil society organisations, researchers and tobacco control advocates. It seeks to make national progress more visible, identify regulatory gaps and encourage faster action to strengthen tobacco control policies across the continent.",
+        { type: "heading", text: "Encouraging progress, but significant regional gaps remain" },
+        "Drawing on the Canadian Cancer Society’s Cigarette Package Health Warnings: International Status Report 2025, the report establishes a regional ranking of countries based on the average percentage of the front and back principal display areas of cigarette packages covered by health warnings.",
+        "The findings reveal significant progress in some countries, alongside substantial disparities across the Region.",
+        "The Gambia and Mauritius jointly lead the regional ranking, with health warnings covering an average of 90% of the principal display areas of cigarette packages. Chad follows with 80%, while Ethiopia records 78%.",
+        "Overall, ten countries have health warnings covering at least 65% of the principal display areas. At the other end of the spectrum, twelve countries have warning coverage ranging from 5% to 30%, while sixteen countries were recorded in the 2025 dataset as having no effective health warning requirements.",
+        "The report also shows that sixteen countries had implemented pictorial health warnings by 2025.",
+        "Regarding plain packaging, Mauritius was the first country in the WHO African Region to implement the measure. Côte d’Ivoire subsequently introduced plain packaging in August 2026, while other countries, including Gabon, Burkina Faso, Seychelles and Togo, are at different stages of regulatory development or implementation.",
+        "These developments demonstrate that ambitious tobacco packaging policies are achievable in African settings.",
+        {
+          type: "heading",
+          text: "Plain packaging and health warnings: essential public health measures",
+        },
+        "Cigarette packaging is a strategic component of tobacco control. Pictorial health warnings provide clear and accessible information about the health consequences of tobacco use. Plain or standardised packaging, on the other hand, restricts the use of packaging as a promotional tool and reduces the marketing appeal of tobacco products.",
+        "These measures are consistent with the recommendations of the WHO Framework Convention on Tobacco Control (WHO FCTC), particularly Articles 11 and 13, which address tobacco product packaging and labelling, and tobacco advertising, promotion and sponsorship, respectively.",
+        "The report emphasises that adopting legislation is not enough. Effective implementation, compliance monitoring and regular updates of health warnings are essential to achieving the intended public health benefits.",
+        { type: "heading", text: "Persistent barriers to stronger tobacco packaging policies" },
+        "Despite progress in several countries, important challenges continue to hinder the adoption and effective implementation of stronger tobacco packaging regulations across Africa.",
+        "The report identifies several key barriers, including delays between the adoption of legislation and its implementation, tobacco industry interference in policymaking, limited institutional and technical capacity, and inadequate monitoring and accountability mechanisms.",
+        "Benin provides an illustration of the gap that can emerge between regulatory commitments and actual implementation. Although regulations requiring pictorial health warnings covering 90% of cigarette package surfaces were adopted in 2021, implementation delays have persisted.",
+        "The report therefore highlights the importance of protecting public health policymaking from tobacco industry interference, in line with Article 5.3 of the WHO FCTC.",
+        {
+          type: "heading",
+          text: "A collective contribution to knowledge generation and dissemination across Africa",
+        },
+        "The report is the outcome of collaboration among institutions committed to research, public health promotion and evidence-informed tobacco control advocacy.",
+        {
+          type: "list",
+          items: [
+            "Corporate Accountability and Public Participation Africa (CAPPA)",
+            "Inclusion, Resilience & Empowerment for Development in Africa (InRED Africa)",
+            "Canadian Cancer Society (CCS)",
+            "South African Medical Research Council (SAMRC)",
+            "Africa Centre for Tobacco Industry Monitoring and Policy Research at the University of Pretoria (ATIM-UP)",
+          ],
+        },
+        "The South African Medical Research Council provided overall research leadership, scientific oversight and coordination for the initiative.",
+        "As part of this collaboration, InRED Africa contributed to the French translation of the report, helping make its findings and recommendations more accessible to French-speaking policymakers, civil society organisations, health professionals and other stakeholders across the continent.",
+        "This contribution reflects the organisation’s broader mission to advance inclusive development, strengthen community empowerment and support the translation of knowledge and evidence into meaningful action, policy dialogue and strategic advocacy.",
+        { type: "heading", text: "A practical tool to accelerate policy action" },
+        "Beyond its regional rankings, the Cigarette Packaging in Africa Report 2026 is intended to become a practical instrument for monitoring, benchmarking and accountability.",
+        "Its recommendations call on African governments to strengthen pictorial health warning coverage, aim for at least 65% coverage of the principal display areas, regularly rotate warning images, advance plain packaging policies, and improve regulatory monitoring and enforcement.",
+        "The report also encourages civil society organisations, researchers and the media to use its findings in policy dialogue, parliamentary engagement, media advocacy and public awareness campaigns.",
+        "Through successive editions, the publication aims to track changes in national policies, recognise progress and draw attention to persistent implementation gaps.",
+        "For InRED Africa, this initiative demonstrates the importance of pan-African collaboration, knowledge sharing and collective action in advancing evidence-informed public policies.",
+        "Protecting the health of African populations requires political commitments translated into concrete action, effectively enforced regulations and sustained engagement from all stakeholders.",
+      ],
+    },
+    {
+      id: "cigarette-packaging-africa-press-review-2026",
+      category: "Press coverage",
+      title: "Press coverage | New African report calls for stronger cigarette health warnings",
+      summary:
+        "The press statement accompanying the 2026 report reveals major gaps across 46 countries: in 2025, 28 had warnings covering no more than 30% of cigarette packs, while 16 had no effective requirements recorded. It urges governments to strengthen pictorial warnings and advance plain packaging.",
+      image: "/cigarette-packaging-press-2026.jpeg",
+      imageAlt:
+        "Illustration of a cigarette pack featured in an article about health warnings and plain packaging",
+      date: "December 4, 2026",
+      dateTime: "2026-12-04",
+      readTime: "3 min read",
+      downloadLabel: "Download the press statement",
+      pdf: "/press-statement-cigarette-packaging-2026-en.pdf",
+      content: [
+        "The press statement accompanying the launch of the Cigarette Packaging in Africa Report 2026 highlights major gaps in health warning policies and calls for urgent government action.",
+        {
+          type: "heading",
+          text: "Key findings from the 2025 assessment",
+        },
+        {
+          type: "list",
+          items: [
+            "The Gambia and Mauritius lead with warnings covering an average of 90% of the front and back of cigarette packs, followed by Chad (80%) and Ethiopia (78%).",
+            "Only 10 of the 46 countries assessed have warnings covering at least 65% of cigarette packs.",
+            "Twelve countries have warning coverage between 5% and 30%, while 16 had no effective requirements recorded.",
+            "Only 16 countries had implemented pictorial health warnings. Mauritius was the only country recorded as having implemented plain packaging.",
+          ],
+        },
+        {
+          type: "heading",
+          text: "A call to accelerate prevention policies",
+        },
+        "The report urges countries to move beyond the minimum requirements of the WHO Framework Convention on Tobacco Control and work towards a regional benchmark of at least 65% coverage. It also recommends introducing and regularly rotating pictorial warnings, advancing plain packaging, and strengthening policy monitoring and enforcement.",
+        "The statement further identifies tobacco industry interference, implementation delays and limited enforcement capacity as significant barriers to protecting public health.",
+      ],
+    },
+    {
+      id: "webinaire-conditionnement-cigarettes",
+      category: "Webinar",
+      title: "Webinar | Launch of the first edition of the report on cigarette packaging in Africa",
       summary:
         "InRED Africa co-hosts the webinar launching the WHO African Region report on cigarette packaging. Friday, December 4, 2026, on Zoom, with interpretation in English, French and Portuguese.",
       image: "/webinaire-rapport-cigarettes.jpg",
